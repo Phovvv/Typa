@@ -5,6 +5,7 @@
 #include <unistd.h> // to work with files
 #include <termios.h> // that set the tty 
 #include <signal.h> //handles the crash
+#include <sys/ioctl.h> //gives me number of lines and char by line
 
 static struct termios old_termios, new_termios;
 
@@ -25,11 +26,30 @@ void set_terminal(){
 }
 
 
+char next_char(){
+    return 'a';
+}
 
+
+void show(){
+    struct winsize win_s;
+    if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &win_s) == -1 || win_s.ws_col < 45 || win_s.ws_row < 6){
+        printf("Problem With Windows");
+        return;
+    }
+    int col = win_s.ws_col;
+    int rows = win_s.ws_row;
+    for(int i = 0 ; i<rows ; ++i ){
+        printf("\n");
+    }
+
+
+}
 
 int main(){
     set_terminal();
     char c;
+    show();
     while (read(STDIN_FILENO, &c, 1) == 1 && c!='q'){
         printf("%c", c );
         fflush(stdout); // forces the terminal to show

@@ -12,6 +12,8 @@ static struct termios old_termios, new_termios;
 static size_t text_length = 45;
 static size_t text_height = 6;
 
+typedef struct word {int length ; char string[9];} word ;  // define type word as struct word
+
 
 void reset_terminal(){
     printf("\e]m"); //rst colors chg
@@ -28,8 +30,56 @@ void set_terminal(){
     atexit(reset_terminal); //save reset_terminal as the function to call when program quit but not with ctrl^c
 }
 
+int char_to_int(char a){
+    switch (a) {
+        case ('0'):
+            return(0);
+        case ('1'):
+            return(1);
+        case ('2'):
+            return(2);
+        case ('3'):
+            return(3);
+        case ('4'):
+            return(4);
+        case ('5'):
+            return(5);
+        case ('6'):
+            return(6);
+        case ('7'):
+            return(7);
+        case ('8'):
+            return(8);
+        case ('9'):
+            return(9);
+    }
+    return(0);
+}
 
-char next_char(){
+int ascii = (int)char;
+
+
+
+word* text_generator(){
+    FILE* fptr = fopen("words.txt", "r");
+    char nbl;
+    fgets(&nbl, 1, fptr);
+    int inbrltr = char_to_int(nbl);
+    char* word_char = malloc(sizeof(char)*inbrltr);
+    fgets(word_char, inbrltr, fptr);
+    word* word = malloc (sizeof(word->length*sizeof(char)));
+
+
+}
+
+char next_char(size_t line_pos){
+    word w1 = { .length = 4, .string = "blob"};
+    for (int i = 0 ; i < w1.length ; ++i){
+        if (line_pos - text_length < w1.length){
+            return(' ');
+        } 
+
+    }
     return 'a';
 }
 
@@ -52,7 +102,7 @@ void show(){
         }
 
         for(int j = 0 ; j < text_length ; ++j){
-            char next_char = 'a';
+            char next_char = next_char();
             printf("%c", next_char);
         }
         for(int j = 0 ; j<(col/2-text_length/2) ; ++j){

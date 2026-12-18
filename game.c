@@ -8,11 +8,13 @@
 #include <signal.h> //handles the crash => put on the old termios 
 #include <sys/ioctl.h> //gives me number of lines and char by line
 
+typedef struct word {int length ; char string[9];} word ;  // define type word as struct word
+
 static struct termios old_termios, new_termios;
 static size_t text_length = 45;
 static size_t text_height = 6;
-
-typedef struct word {int length ; char string[9];} word ;  // define type word as struct word
+static size_t word_nbr = 50;
+static word text[50];
 
 
 void reset_terminal(){
@@ -56,21 +58,25 @@ int char_to_int(char a){
     return(0);
 }
 
-int ascii = (int)char;
 
-
-
-word* text_generator(){
+void assign_word( word* wrd ){
     FILE* fptr = fopen("words.txt", "r");
     char nbl;
     fgets(&nbl, 1, fptr);
     int inbrltr = char_to_int(nbl);
-    char* word_char = malloc(sizeof(char)*inbrltr);
+    char word_char[9];
     fgets(word_char, inbrltr, fptr);
-    word* word = malloc (sizeof(word->length*sizeof(char)));
-
-
+    wrd->length=inbrltr;
+    memcpy(word_char, wrd->string, sizeof(char)*9+sizeof(int));
 }
+
+
+void assign_text(word* txt[word_nbr]){
+    for (int i = 0 ; i<word_nbr ; ++i){
+    assign_word(txt[i]);
+    }
+}
+
 
 char next_char(size_t line_pos){
     word w1 = { .length = 4, .string = "blob"};
@@ -102,7 +108,7 @@ void show(){
         }
 
         for(int j = 0 ; j < text_length ; ++j){
-            char next_char = next_char();
+            char next_char = next_char(j);
             printf("%c", next_char);
         }
         for(int j = 0 ; j<(col/2-text_length/2) ; ++j){

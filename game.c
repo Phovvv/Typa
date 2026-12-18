@@ -67,7 +67,9 @@ void assign_word( word* wrd ){
     char word_char[9];
     fgets(word_char, inbrltr, fptr);
     wrd->length=inbrltr;
-    memcpy(word_char, wrd->string, sizeof(char)*9+sizeof(int));
+    for(int i = 0 ; i < 9 ; ++i ){ //could replace that by memcpy
+        wrd->string[i] = word_char[i];
+    }
 }
 
 
@@ -84,7 +86,6 @@ char next_char(size_t line_pos){
         if (line_pos - text_length < w1.length){
             return(' ');
         } 
-
     }
     return 'a';
 }
@@ -108,8 +109,8 @@ void show(){
         }
 
         for(int j = 0 ; j < text_length ; ++j){
-            char next_char = next_char(j);
-            printf("%c", next_char);
+            char next_c = next_char(j);
+            printf("%c", next_c);
         }
         for(int j = 0 ; j<(col/2-text_length/2) ; ++j){
         printf(" "); 
